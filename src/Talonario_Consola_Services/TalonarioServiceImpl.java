@@ -1,31 +1,37 @@
 package Talonario_Consola_Services;
 
+import java.util.LinkedList;
+import java.util.List;
+
 import Talonario_Consola_Models.Talonario;
 
 public class TalonarioServiceImpl implements ITalonario_Serives{
 
-	@Override
+	List<Talonario> talonarios = null;
+	
+	public TalonarioServiceImpl() {
+		talonarios= new LinkedList<>();
+	}
+
 	public boolean guardar(Talonario talonario) {
-		// TODO Auto-generated method stub
-		return false;
-	}
-
-	@Override
-	public Talonario recuperar(Talonario talonario) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public Talonario modificar(Talonario talonario) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public boolean elimnar(Talonario talonario) {
-		// TODO Auto-generated method stub
-		return false;
+		talonarios.add(talonario);
+		return true;
 	}
 	
+	public List<Talonario> recuperarTalonarios() {
+		return talonarios;
+	}
+
+	public Talonario recuperar(Talonario talonario) {
+		
+		return talonarios.get(0);
+	}
+	
+	public Talonario modificar(Talonario talonario) {
+		return null;
+	}
+
+	public boolean elimnar(Talonario talonario) {
+		return false;
+	}
 }
