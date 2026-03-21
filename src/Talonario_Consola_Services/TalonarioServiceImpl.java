@@ -49,12 +49,34 @@ public class TalonarioServiceImpl implements ITalonario_Serives{
 	}
 
 	public Talonario recuperar(Talonario talonario) {
-		
 		return talonarios.get(0);
 	}
 	
-	public Talonario modificar(Talonario talonario) {
-		return null;
+	public boolean modificar(Talonario talonario) {
+		boolean hecho = false;
+		ConexiónMySQL conexión = new ConexiónMySQL();
+		Connection con = null;
+		PreparedStatement ps;
+		String slq = "UPDATE talonario set descripcion=?, fecha=?, estado=? WHERE carnet=?";
+		try{
+			con = conexión.getConexion();
+			ps = con.prepareStatement(slq);
+			ps.setString(1, talonario.getDescripcion());
+			ps.setString(2, talonario.getFecha());
+			ps.setString(3, talonario.getEstado());
+			ps.setString(4, talonario.getCarnet());
+			ps.executeUpdate();
+			hecho = true;
+		} catch (SQLException e) {
+			System.out.println(e);
+		} finally {
+			try {
+				con.close();
+			} catch (SQLException e) {
+			e.printStackTrace();
+			}
+		}
+		return hecho;
 	}
 
 	public boolean elimnar(Talonario talonario) {

@@ -8,7 +8,7 @@ public interface ITalonario_Serives {
 	public boolean guardar(Talonario talonario);
 	public Talonario recuperar(Talonario talonario);
 	public List<Talonario> recuperarTalonarios();
-	public Talonario modificar(Talonario talonario);
+	public boolean modificar(Talonario talonario);
 	public boolean elimnar(Talonario talonario);
 	
 }
